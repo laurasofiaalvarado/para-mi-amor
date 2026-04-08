@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Para ti mi amor ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(#ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+
+    .pantalla {
+      display: none;
+      padding: 50px;
+    }
+
+    .activa {
+      display: block;
+    }
+
+    h1 {
+      color: #b30059;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      background-color: #ff4d6d;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #mensaje {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.8);
+      padding: 20px;
+      border-radius: 15px;
+      min-height: 150px;
+    }
+
+    #contador {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #660033;
+    }
+
+    .corazon {
+      position: absolute;
+      animation: flotar 5s linear infinite;
+    }
+
+    @keyframes flotar {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- INICIO -->
+<div class="pantalla activa" id="inicio">
+  <h1>Hola mi amor 💕</h1>
+  <p>Esto es algo especial para ti...</p>
+  <button onclick="siguiente('juego')">Comenzar ❤️</button>
+</div>
+
+<!-- JUEGO -->
+<div class="pantalla" id="juego">
+  <h1>Primero una prueba 😏</h1>
+  <p>¿Quién ama más?</p>
+
+  <button onclick="correcto()">Yo 💖</button>
+  <button onmouseover="mover(this)">Tú 😈</button>
+
+  <p id="respuesta"></p>
+</div>
+
+<!-- FINAL -->
+<div class="pantalla" id="final">
+  <h1>Nuestra historia 💗</h1>
+
+  <div id="contador"></div>
+
+  <button onclick="iniciarMensaje()">Abre tu sorpresa 🎁</button>
+
+  <div id="mensaje"></div>
+</div>
+
+<audio autoplay loop>
+  <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function siguiente(id) {
+  document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+  document.getElementById(id).classList.add('activa');
+}
+
+function correcto() {
+  document.getElementById("respuesta").innerHTML = "Correcto 😌💖";
+  setTimeout(() => siguiente('final'), 1500);
+}
+
+function mover(btn) {
+  btn.style.position = "absolute";
+  btn.style.top = Math.random()*80 + "%";
+  btn.style.left = Math.random()*80 + "%";
+}
+
+/* MENSAJE CON ANIMACIÓN */
+const texto = `amor mío… 💕
+
+no tienes idea de lo importante que eres para mí. eres lo mejor que me ha pasado en la vida.
+
+hice esta página solo para ti, para que veas lo especial que eres para mí y lo mucho que te amo.
+
+hace tiempo no te hacía un detallito así, y quería darte algo lindo aunque sea sencillo, pero con todo mi cariño.
+
+estoy súper orgullosa de ti, de tu forma de ser, de cómo piensas… por favor nunca cambies eso tan hermoso que tienes.
+
+te amo muchísimo 💖 muakkk besitos mi amor.
+
+no olvides tomar awita 😌 jsjs
+
+te amo mi negrito lindo 💕`;
+
+let i = 0;
+
+function iniciarMensaje() {
+  document.getElementById("mensaje").innerHTML = "";
+  i = 0;
+  escribir();
+}
+
+function escribir() {
+  if (i < texto.length) {
+    document.getElementById("mensaje").innerHTML += texto.charAt(i);
+    i++;
+    setTimeout(escribir, 30);
+  }
+}
+
+/* CONTADOR (ajusta fecha aquí) */
+const inicio = new Date("2025-09-07"); // CAMBIA ESTA FECHA si quieres
+
+function actualizarContador() {
+  const ahora = new Date();
+  const diff = ahora - inicio;
+
+  const dias = Math.floor(diff / (1000*60*60*24));
+  const horas = Math.floor((diff / (1000*60*60)) % 24);
+  const minutos = Math.floor((diff / (1000*60)) % 60);
+
+  document.getElementById("contador").innerHTML =
+    `Llevamos ${dias} días, ${horas} horas y ${minutos} minutos juntos 💖`;
+}
+
+setInterval(actualizarContador, 1000);
+
+/* CORAZONES */
+function crearCorazon() {
+  const c = document.createElement("div");
+  c.classList.add("corazon");
+  c.innerHTML = "💖";
+  c.style.left = Math.random()*100 + "vw";
+  c.style.fontSize = (Math.random()*20+10) + "px";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),5000);
+}
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
